@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>YouTube Altyazı Axtarış</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; max-width: 850px; margin: 40px auto; background: #f0f2f5; padding: 20px; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        input[type="text"] { width: 70%; padding: 12px; border: 2px solid #ddd; border-radius: 8px; outline: none; }
+        button { padding: 12px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-add { background: #28a745; color: white; }
+        .btn-search { background: #007bff; color: white; }
+        button:hover { opacity: 0.8; }
+        .result-item { background: white; padding: 20px; border-radius: 12px; margin-top: 15px; border-left: 6px solid #007bff; }
+        .video-link { color: #007bff; font-size: 1.2em; text-decoration: none; font-weight: bold; }
+        .text-box { margin-top: 10px; color: #444; background: #f8f9fa; padding: 15px; border-radius: 8px; font-size: 0.95em; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>📥 Yeni Video Əlavə Et</h2>
+        <form action="/add" method="POST">
+            <input type="text" name="url" placeholder="YouTube URL-ni yapışdırın..." required>
+            <button type="submit" class="btn-add">Analiz Et</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>🔍 Videoların İçində Axtar</h2>
+        <form action="/" method="GET">
+            <input type="text" name="q" value="{{ query }}" placeholder="Axtarılacaq söz...">
+            <button type="submit" class="btn-search">Axtar</button>
+        </form>
+    </div>
+
+    {% if query %}
+        <div class="results">
+            <h3>"{{ query }}" üçün cəmi {{ results|length }} nəticə:</h3>
+            {% for video in results %}
+                <div class="result-item">
+                    <a href="{{ video.url }}" class="video-link" target="_blank">🎬 {{ video.title }}</a>
+                    <div class="text-box">
+                        ... {{ video.text[:500] }} ...
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+</body>
+</html>
